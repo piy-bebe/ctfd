@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+    environment:
+      - PM1=192.168.2.2
+      - PM2=192.168.2.3
+      - PM3=192.168.2.4
+      - PM4=192.168.2.5
+      - PM5=192.168.2.6
+  static-site:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app # Hot reload для всех файлов
+      - /app/node_modules # Исключаем node_modules
+    env_file:
+      - .env # Загружаем конфиг из файла
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
